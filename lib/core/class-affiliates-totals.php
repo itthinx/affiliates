@@ -55,17 +55,21 @@ class Affiliates_Totals {
 		if ( $action !== null ) {
 			switch( $action ) {
 				case 'close_referrals' :
-					$params = array(
-						'tables' => array(
-							'referrals' => _affiliates_get_tablename( 'referrals' ),
-							'affiliates' => _affiliates_get_tablename( 'affiliates' ),
-							'affiliates_users' => _affiliates_get_tablename( 'affiliates_users' ),
-							'users' => $wpdb->users,
-						)
-					);
-					$params = array_merge( $_GET, $params ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					echo self::update_status( AFFILIATES_REFERRAL_STATUS_CLOSED, $params ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					die();
+					if ( affiliates_verify_request_nonce( 'totals-nonce', 'close-referrals' ) ) {
+						$params = array(
+							'tables' => array(
+								'referrals' => _affiliates_get_tablename( 'referrals' ),
+								'affiliates' => _affiliates_get_tablename( 'affiliates' ),
+								'affiliates_users' => _affiliates_get_tablename( 'affiliates_users' ),
+								'users' => $wpdb->users,
+							)
+						);
+						$params = array_merge( $_GET, $params ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+						echo self::update_status( AFFILIATES_REFERRAL_STATUS_CLOSED, $params ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						die();
+					} else {
+						wp_nonce_ays( 'close-referrals' );
+					}
 					break;
 			}
 		}
@@ -351,7 +355,7 @@ class Affiliates_Totals {
 			'<span class="label">%5$s</span>' .
 			'</a>',
 			esc_attr__( 'Click to close these referrals', 'affiliates' ),
-			esc_url( $current_url . '&action=close_referrals' . $mp_params ),
+			esc_url( wp_nonce_url( $current_url . '&action=close_referrals' . $mp_params, 'close-referrals', 'totals-nonce' ) ),
 			esc_attr__( 'Close referrals', 'affiliates' ),
 			AFFILIATES_PLUGIN_URL . 'images/closed.png',
 			esc_html__( 'Close Referrals', 'affiliates' )

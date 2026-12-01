@@ -2,6 +2,7 @@
 
 = 7.2.0 =
 * WordPress 7.2 compatible.
+* Fixes handling of administrative link susceptible to CSRF.
 
 = 7.1.0 =
 * WordPress 7.1 compatible.
