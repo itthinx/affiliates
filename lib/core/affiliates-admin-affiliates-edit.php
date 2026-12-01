@@ -241,10 +241,7 @@ function affiliates_admin_affiliates_edit_submit() {
 		wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 	}
 
-	if (
-		!isset( $_POST[AFFILIATES_ADMIN_AFFILIATES_NONCE] ) ||
-		!wp_verify_nonce( $_POST[AFFILIATES_ADMIN_AFFILIATES_NONCE],  'affiliates-edit' )
-	) {
+	if ( !affiliates_verify_post_nonce( AFFILIATES_ADMIN_AFFILIATES_NONCE, 'affiliates-edit' ) ) {
 		wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 	}
 
@@ -399,10 +396,7 @@ function affiliates_admin_affiliates_bulk_status_active_submit() {
 		wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 	}
 
-	if (
-		!isset( $_POST[AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE] ) ||
-		!wp_verify_nonce( $_POST[AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE], 'admin' )
-	) {
+	if ( !affiliates_verify_post_nonce( AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE, 'admin' ) ) {
 		wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 	}
 
@@ -452,10 +446,7 @@ function affiliates_admin_affiliates_bulk_status_pending_submit() {
 		wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 	}
 
-	if (
-		!isset( $_POST[AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE] ) ||
-		!wp_verify_nonce( $_POST[AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE], 'admin' )
-	) {
+	if ( !affiliates_verify_post_nonce( AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE, 'admin' ) ) {
 		wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 	}
 

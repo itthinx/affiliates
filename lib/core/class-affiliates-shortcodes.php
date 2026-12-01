@@ -1036,7 +1036,7 @@ class Affiliates_Shortcodes {
 
 				// handle form submission
 				if ( $atts['edit'] === 'yes' ) {
-					if ( !empty( $_POST['affiliate-nonce'] ) && wp_verify_nonce( $_POST['affiliate-nonce'], 'save' ) ) {
+					if ( affiliates_verify_post_nonce( 'affiliate-nonce', 'save' ) ) {
 						if ( !empty( $registration_fields ) ) {
 
 							$error = false;

@@ -41,7 +41,7 @@ function affiliates_admin_user_registration() {
 
 	// save
 	if ( isset( $_POST['action'] ) && $_POST['action'] == 'save' ) {
-		if ( isset( $_POST['affiliates-user-registraton-admin'] ) && wp_verify_nonce( $_POST['affiliates-user-registraton-admin'], 'save' ) ) {
+		if ( affiliates_verify_post_nonce('affiliates-user-registraton-admin', 'save' ) ) {
 
 			delete_option( 'aff_user_registration_enabled' );
 			if ( !empty( $_POST['enabled'] ) ) {

@@ -6,6 +6,7 @@
 * Updated admin styling.
 * Replaced variable imports into symbol table.
 * Fixed assignments in signatures.
+* Revised remaining instances of nonce verification to use own API functions.
 
 = 7.1.0 =
 * WordPress 7.1 compatible.

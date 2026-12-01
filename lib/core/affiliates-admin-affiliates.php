@@ -98,10 +98,7 @@ function affiliates_admin_affiliates() {
 				break;
 			// bulk actions on affiliates: remove affiliates
 			case 'affiliate-action' :
-				if (
-					isset( $_POST[AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE] ) &&
-					wp_verify_nonce( $_POST[AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE], 'admin' )
-				) {
+				if ( affiliates_verify_post_nonce( AFFILIATES_ADMIN_AFFILIATES_ACTION_NONCE, 'admin' ) ) {
 					$affiliate_ids = isset( $_POST['affiliate_ids'] ) ? $_POST['affiliate_ids'] : null;
 					$bulk_action = null;
 					if ( isset( $_POST['bulk'] ) ) {

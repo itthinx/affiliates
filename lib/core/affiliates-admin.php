@@ -52,10 +52,7 @@ function affiliates_admin() {
 		isset( $_POST['days_back'] ) ||
 		isset( $_POST['clear_filters'] )
 	) {
-		if (
-			!isset( $_POST[AFFILIATES_ADMIN_OVERVIEW_NONCE] ) ||
-			!wp_verify_nonce( $_POST[AFFILIATES_ADMIN_OVERVIEW_NONCE], 'admin' )
-		) {
+		if ( !affiliates_verify_post_nonce(AFFILIATES_ADMIN_OVERVIEW_NONCE, 'admin' ) ) {
 			wp_die( esc_html__( 'Access denied.', 'affiliates' ) );
 		}
 	}
