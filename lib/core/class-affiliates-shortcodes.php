@@ -98,12 +98,12 @@ class Affiliates_Shortcodes {
 	public static function referrer_id( $atts, $content = null ) {
 		$options = shortcode_atts(
 			array(
-				'direct'  => false
+				'direct' => false
 			),
 			$atts
 		);
-		extract( $options );
-		$output = "";
+		$direct = $options['direct'] ?? false;
+		$output = '';
 		require_once( 'class-affiliates-service.php' );
 		$affiliate_id = Affiliates_Service::get_referrer_id();
 		if ( $affiliate_id ) {
@@ -133,7 +133,8 @@ class Affiliates_Shortcodes {
 			),
 			$atts
 		);
-		extract( $options );
+		$direct = $options['direct'] ?? false;
+		$display = $options['display'] ?? 'user_login';
 		$output = '';
 		require_once( 'class-affiliates-service.php' );
 		$affiliate_id = Affiliates_Service::get_referrer_id();
@@ -192,7 +193,8 @@ class Affiliates_Shortcodes {
 			),
 			$atts
 		);
-		extract( $options );
+		$direct = $options['direct'] ?? false;
+		$display = $options['display'] ?? 'user_login';
 		$output = '';
 		require_once( 'class-affiliates-service.php' );
 		$affiliate_id = Affiliates_Service::get_referrer_id();
@@ -404,7 +406,7 @@ class Affiliates_Shortcodes {
 		$content = do_shortcode( $content );
 		add_shortcode( 'affiliates_hits', array( __CLASS__, 'affiliates_hits' ) );
 
-		$output = "";
+		$output = '';
 
 		$options = shortcode_atts(
 			array(
@@ -414,7 +416,9 @@ class Affiliates_Shortcodes {
 			),
 			$atts
 		);
-		extract( $options );
+		$from = $options['from'] ?? null;
+		$until = $options['until'] ?? null;
+		$for = $options['for'] ?? null;
 		self::for_from_until( $for, $from, $until );
 		$user_id = get_current_user_id();
 		if ( $user_id && affiliates_user_is_affiliate( $user_id ) ) {
@@ -455,7 +459,9 @@ class Affiliates_Shortcodes {
 			),
 			$atts
 		);
-		extract( $options );
+		$from = $options['from'] ?? null;
+		$until = $options['until'] ?? null;
+		$for = $options['for'] ?? null;
 		self::for_from_until( $for, $from, $until );
 		$user_id = get_current_user_id();
 		if ( $user_id && affiliates_user_is_affiliate( $user_id ) ) {
@@ -499,7 +505,13 @@ class Affiliates_Shortcodes {
 			),
 			$atts
 		);
-		extract( $options );
+		$status = $options['status'] ?? null;
+		$from = $options['from'] ?? null;
+		$until = $options['until'] ?? null;
+		$show = $options['show'] ?? 'count';
+		$currency = $options['currency'] ?? null;
+		$for = $options['for'] ?? null;
+		$if_empty = $options['if_empty'] ?? null;
 		self::for_from_until( $for, $from, $until );
 		$user_id = get_current_user_id();
 		if ( $user_id && affiliates_user_is_affiliate( $user_id ) ) {
@@ -851,7 +863,8 @@ class Affiliates_Shortcodes {
 			),
 			$atts
 		);
-		extract( $options );
+
+		$url = $options['url'] ?? '';
 
 		switch( $url ) {
 			case '' :
@@ -924,7 +937,8 @@ class Affiliates_Shortcodes {
 	 * @return string rendered form
 	 */
 	public static function affiliates_login_redirect( $atts, $content = null ) {
-		extract( shortcode_atts( array( 'redirect_url' => '' ), $atts ) );
+		$atts = shortcode_atts( array( 'redirect_url' => '' ), $atts );
+		$redirect_url = $atts['redirect_url'] ?? null;
 		$form = '';
 		if ( !is_user_logged_in() ) {
 			if ( empty( $redirect_url ) ) {
@@ -1249,14 +1263,15 @@ class Affiliates_Shortcodes {
 	 */
 	public static function affiliates_user_meta( $atts, $content = null ) {
 
-		$output = "";
+		$output = '';
 		$options = shortcode_atts(
 			array(
 				'key'  => ''
 			),
 			$atts
 		);
-		extract( $options );
+
+		$key = $options['key'] ?? '';
 
 		$output = '';
 		if ( is_user_logged_in() && ( $key !== '' ) ) {

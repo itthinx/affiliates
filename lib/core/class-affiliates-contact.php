@@ -49,7 +49,7 @@ class Affiliates_Contact extends WP_Widget {
 	 * Creates a contact widget.
 	 */
 	function __construct() {
-		parent::__construct( false, $name = 'Affiliates Contact' );
+		parent::__construct( false, 'Affiliates Contact' );
 	}
 
 	/**
@@ -58,11 +58,14 @@ class Affiliates_Contact extends WP_Widget {
 	 * @see WP_Widget::widget()
 	 */
 	function widget( $args, $instance ) {
-		extract( $args );
 
-		$title = apply_filters( 'widget_title', $instance['title'] );
+		$before_widget = $args['before_widget'] ?? '';
+		$after_widget  = $args['after_widget'] ?? '';
+		$before_title  = $args['before_title'] ?? '';
+		$after_title   = $args['after_title'] ?? '';
+		$widget_id     = $args['widget_id'] ?? '';
 
-		$widget_id = $args['widget_id'];
+		$title = apply_filters( 'widget_title', $instance['title'] ?? '' );
 
 		// output
 

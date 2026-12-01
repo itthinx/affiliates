@@ -66,14 +66,8 @@ class Affiliates_User_Registration {
 	 */
 	public static function user_register( $user_id, $params = array() ) {
 
-		extract( $params );
-
-		if ( !isset( $force ) ) {
-			$force = false;
-		}
-		if ( !isset( $type ) ) {
-			$type = null;
-		}
+		$force = $params['force'] ?? false;
+		$type  = $params['type'] ?? null;
 
 		if ( !$force && is_admin() ) {
 			if ( !apply_filters( 'affiliates_user_registration_on_admin', false ) ) {
