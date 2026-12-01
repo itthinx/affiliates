@@ -36,7 +36,7 @@ class Affiliates_Registration_Widget extends WP_Widget {
 	 * Creates an affiliate registration widget.
 	 */
 	function __construct() {
-		parent::__construct( false, $name = 'Affiliates Registration' );
+		parent::__construct( false, 'Affiliates Registration' );
 	}
 
 	/**
@@ -50,14 +50,17 @@ class Affiliates_Registration_Widget extends WP_Widget {
 			return;
 		}
 
-		extract( $args );
-		$title = isset( $instance['title'] ) ? apply_filters( 'widget_title', $instance['title'] ) : '';
-		$widget_id = !empty( $args['widget_id'] ) ? $args['widget_id'] : '';
+		$before_widget = $args['before_widget'] ?? '';
+		$after_widget  = $args['after_widget'] ?? '';
+		$before_title  = $args['before_title'] ?? '';
+		$after_title   = $args['after_title'] ?? '';
+		// $widget_id     = $args['widget_id'] ?? '';
+
+		$title = apply_filters( 'widget_title', $instance['title'] ?? '' );
 		echo $before_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( !empty( $title ) ) {
 			echo $before_title . $title . $after_title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		$ext = '-' . $widget_id;
 
 		$options = array(
 			'is_widget' => true

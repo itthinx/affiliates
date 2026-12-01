@@ -455,7 +455,7 @@ function affiliates_verify_get_nonce( $name, $action = -1 ) {
 }
 
 /**
- * Unslash, sanitize and verify named nonce provided via $_GET.
+ * Unslash, sanitize and verify named nonce provided via $_REQUEST.
  *
  * @since 7.0.0
  *

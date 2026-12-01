@@ -1,5 +1,13 @@
 == Affiliates - Changelog ==
 
+= 7.2.0 =
+* WordPress 7.2 compatible.
+* Fixes handling of administrative link susceptible to CSRF.
+* Updated admin styling.
+* Replaced variable imports into symbol table.
+* Fixed assignments in signatures.
+* Revised remaining instances of nonce verification to use own API functions.
+
 = 7.1.0 =
 * WordPress 7.1 compatible.
 * Security update.

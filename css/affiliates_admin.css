@@ -120,6 +120,19 @@ a.removefromaffiliate {
 	vertical-align: middle;
 }
 
+.page-options > form > div {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	align-content: center;
+	gap: 4px;
+	margin-bottom: 4px;
+}
+
+.tablenav.top > .tablenav-pages {
+	margin-top: 4px;
+}
+
 .affiliates-overview .page-options.right {
 	float:right;
 	text-align: right;

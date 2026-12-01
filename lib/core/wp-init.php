@@ -1521,11 +1521,16 @@ function affiliates_is_duplicate_referral( $atts ) {
 
 	global $wpdb;
 
-	extract( $atts );
+	$affiliate_id = $atts['affiliate_id'] ?? null;
+	$amount       = $atts['amount'] ?? null;
+	$currency_id  = $atts['currency_id'] ?? null;
+	$type         = $atts['type'] ?? null;
+	$reference    = $atts['reference'] ?? null;
+	$data         = $atts['data'] ?? null;
 
 	$is_duplicate = false;
 	if ( !get_option( 'aff_duplicates', false ) ) {
-		if ( isset( $affiliate_id ) ) {
+		if ( !empty( $affiliate_id ) ) {
 			$table = _affiliates_get_tablename( 'referrals' );
 			$query = "SELECT * FROM $table WHERE affiliate_id = %d";
 			$args = array( $affiliate_id );

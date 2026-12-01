@@ -108,7 +108,9 @@ class Affiliates_Pagination {
 		if ( empty( $this->_pagination_args ) )
 			return;
 
-		extract( $this->_pagination_args );
+		$total_items = $this->_pagination_args['total_items'] ?? 0;
+		$total_pages = $this->_pagination_args['total_pages'] ?? 0;
+		$paged_var   = $this->_pagination_args['paged_var'] ?? 'paged';
 
 		$output = '<span class="displaying-num">';
 		$output .= esc_html( sprintf(
@@ -138,26 +140,27 @@ class Affiliates_Pagination {
 		$page_links[] = sprintf( "<a class='%s' title='%s' href='%s'>%s</a>",
 			'first-page button ' . $disable_first,
 			esc_attr__( 'Go to the first page', 'affiliates' ),
-			esc_url( remove_query_arg( $this->_pagination_args['paged_var'], $current_url ) ),
+			esc_url( remove_query_arg( $paged_var, $current_url ) ),
 			'&laquo;'
 		);
 
 		$page_links[] = sprintf( "<a class='%s' title='%s' href='%s'>%s</a>",
 			'prev-page button ' . $disable_first,
 			esc_attr__( 'Go to the previous page', 'affiliates' ),
-			esc_url( add_query_arg( $this->_pagination_args['paged_var'], max( 1, $current-1 ), $current_url ) ),
+			esc_url( add_query_arg( $paged_var, max( 1, $current-1 ), $current_url ) ),
 			'&lsaquo;'
 		);
 
-		if ( 'bottom' == $which )
+		if ( 'bottom' == $which ) {
 			$html_current_page = $current;
-		else
+		} else {
 			$html_current_page = sprintf( "<input class='current-page' title='%s' type='text' name='%s' value='%s' size='%d' />",
 				esc_attr__( 'Current page', 'affiliates' ),
-				esc_attr( $this->_pagination_args['paged_var'] ),
+				esc_attr( $paged_var ),
 				$current,
 				strlen( $total_pages )
 			);
+		}
 
 		/* translators: count */
 		$html_total_pages = sprintf( "<span class='total-pages'>%s</span>", esc_html( number_format_i18n( $total_pages ) ) );
@@ -167,22 +170,22 @@ class Affiliates_Pagination {
 		$page_links[] = sprintf( "<a class='%s' title='%s' href='%s'>%s</a>",
 			'next-page button ' . $disable_last,
 			esc_attr__( 'Go to the next page', 'affiliates' ),
-			esc_url( add_query_arg( $this->_pagination_args['paged_var'], min( $total_pages, $current+1 ), $current_url ) ),
+			esc_url( add_query_arg( $paged_var, min( $total_pages, $current+1 ), $current_url ) ),
 			'&rsaquo;'
 		);
 
 		$page_links[] = sprintf( "<a class='%s' title='%s' href='%s'>%s</a>",
 			'last-page button ' . $disable_last,
 			esc_attr__( 'Go to the last page', 'affiliates' ),
-			esc_url( add_query_arg( $this->_pagination_args['paged_var'], $total_pages, $current_url ) ),
+			esc_url( add_query_arg( $paged_var, $total_pages, $current_url ) ),
 			'&raquo;'
 		);
 
 		$output .= "\n" . join( "\n", $page_links );
 
-		$page_class = $total_pages < 2 ? ' one-page' : '';
+		$page_class = $total_pages < 2 ? 'tablenav-pages one-page' : 'tablenav-pages';
 
-		$this->_pagination = "<div class='tablenav-pages{$page_class}'>$output</div>";
+		$this->_pagination = sprintf( '<div class="%s">%s</div>', esc_attr( $page_class ), $output );
 
 		if ( $echo ) {
 			echo $this->_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
