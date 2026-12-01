@@ -1,5 +1,8 @@
 == Affiliates - Changelog ==
 
+= 7.2.0 =
+* WordPress 7.2 compatible.
+
 = 7.1.0 =
 * WordPress 7.1 compatible.
 * Security update.
